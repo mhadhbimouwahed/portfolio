@@ -1,0 +1,27 @@
+services:
+  web:
+    build: .
+    container_name: portfolios
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./sites:/srv:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  duckdns:
+    image: lscr.io/linuxserver/duckdns:latest
+    container_name: duckdns-updater
+    restart: unless-stopped
+    environment:
+      - SUBDOMAINS=${MOUWAHED_SUBDOMAIN},${AHLEM_SUBDOMAIN}
+      - TOKEN=${DUCKDNS_TOKEN}
+      - TZ=Africa/Tunis
+
+volumes:
+  caddy_data:
+  caddy_config:
