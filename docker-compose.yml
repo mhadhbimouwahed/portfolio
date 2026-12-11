@@ -18,7 +18,7 @@ services:
     container_name: duckdns-updater
     restart: unless-stopped
     environment:
-      - SUBDOMAINS=${MOUWAHED_SUBDOMAIN},${AHLEM_SUBDOMAIN}
+      - SUBDOMAINS=${MOUWAHED_SUBDOMAIN}
       - TOKEN=${DUCKDNS_TOKEN}
       - TZ=Africa/Tunis
 
